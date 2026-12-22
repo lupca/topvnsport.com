@@ -102,7 +102,7 @@ export default function ProductMediaGallery({
   return (
     <>
       <div
-        className="bg-gray-50 rounded-2xl border border-gray-100 p-6 flex items-center justify-center relative aspect-square group overflow-hidden shadow-xs cursor-zoom-in"
+        className="bg-gray-50 rounded-2xl border border-gray-100 p-6 max-md:p-2 flex items-center justify-center relative aspect-square max-md:aspect-auto max-md:h-[200px] group overflow-hidden shadow-xs cursor-zoom-in"
         onMouseEnter={() => setIsImageHovered(true)}
         onMouseLeave={() => {
           setIsImageHovered(false);
@@ -134,7 +134,7 @@ export default function ProductMediaGallery({
       </div>
 
       {galleryImages.length > 1 && (
-        <div className="relative z-20 rounded-xl border border-gray-100 bg-white/80 p-2.5">
+        <div className="relative z-20 rounded-xl border border-gray-100 bg-white/80 p-2.5 max-md:p-1">
           <button
             type="button"
             onClick={() => scrollThumbRail('prev')}
@@ -161,7 +161,7 @@ export default function ProductMediaGallery({
                 key={`${img}-${i}`}
                 type="button"
                 onClick={() => handleSelectImage(img, i)}
-                className={`w-16 h-16 p-1 bg-white rounded-lg border flex items-center justify-center overflow-hidden shrink-0 snap-start transition-all ${selectedImage === img ? 'border-brand-primary ring-2 ring-blue-100' : 'border-gray-200 hover:border-gray-300'}`}
+                className={`w-16 h-16 max-md:w-[48px] max-md:h-[48px] p-1 bg-white rounded-lg border flex items-center justify-center overflow-hidden shrink-0 snap-start transition-all ${selectedImage === img ? 'border-brand-primary ring-2 ring-blue-100' : 'border-gray-200 hover:border-gray-300'}`}
                 aria-label={`Xem ảnh ${i + 1} của ${productName}`}
                 aria-pressed={selectedImage === img}
               >

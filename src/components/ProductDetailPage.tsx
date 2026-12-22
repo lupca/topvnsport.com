@@ -132,9 +132,9 @@ export default function ProductDetailPage({ product, stringOptions, onAddToCartW
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-8 py-6 animate-in fade-in duration-300" id="product-detail-page">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-5 space-y-4">
+    <div className="max-w-7xl mx-auto px-4 md:px-8 py-6 max-md:py-2 animate-in fade-in duration-300" id="product-detail-page">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-md:gap-3 items-start">
+        <div className="lg:col-span-5 space-y-4 max-md:contents max-md:space-y-0">
           <ProductMediaGallery
             productName={product.name}
             image={product.image}
@@ -143,7 +143,10 @@ export default function ProductDetailPage({ product, stringOptions, onAddToCartW
             imageByVisualOption={imageByVisualOption}
           />
 
-          <TrustSealsPanel />
+          {/* DEV-143: dưới md khối cam kết xuống sau phần chọn mua. */}
+          <div className="max-md:order-last">
+            <TrustSealsPanel />
+          </div>
         </div>
 
         <div className="lg:col-span-7">
@@ -165,6 +168,7 @@ export default function ProductDetailPage({ product, stringOptions, onAddToCartW
             isDynamicStringingActive={isDynamicStringingActive}
             activeStringValue={activeStringValue}
             isOutOfStock={isOutOfStock}
+            inStock={currentStockState.kind === 'known' && currentStockState.stock > 0}
             stockUnknown={stockUnknown}
             onSetSelectedTier1={setSelectedTier1}
             onSetSelectedTier2={setSelectedTier2}

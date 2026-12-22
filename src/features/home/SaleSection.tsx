@@ -18,7 +18,7 @@ export default function SaleSection({ products, onQuickView, onAddToCart }: Sale
   const max = Math.max(...list.map(p => getPriceDisplay(p).discountPercent));
 
   return (
-    <section data-testid="sale-section" className="max-w-[1280px] mx-auto px-4 md:px-[24px]">
+    <section data-testid="sale-section" className="max-md:order-2 max-w-[1280px] mx-auto px-4 md:px-[24px]">
       <div className="flex flex-wrap items-center justify-center gap-3 pt-5 pb-6 max-md:pb-[14px]">
         <h2 className="text-center font-display font-black text-2xl max-md:text-[20px] max-md:leading-[30px] md:text-3xl text-ink-primary tracking-wide uppercase">Đang khuyến mãi</h2>
         {Number.isFinite(max) && max > 0 && (

@@ -23,6 +23,7 @@ interface ProductPurchaseSectionProps {
   isDynamicStringingActive: boolean;
   activeStringValue: string;
   isOutOfStock: boolean;
+  inStock?: boolean;
   stockUnknown: boolean;
   onSetSelectedTier1: (value: string) => void;
   onSetSelectedTier2: (value: string) => void;
@@ -50,6 +51,7 @@ export default function ProductPurchaseSection({
   isDynamicStringingActive,
   activeStringValue,
   isOutOfStock,
+  inStock,
   stockUnknown,
   onSetSelectedTier1,
   onSetSelectedTier2,
@@ -61,21 +63,27 @@ export default function ProductPurchaseSection({
   const navigate = useNavigate();
 
   return (
-    <>
+    // DEV-143: dưới md nút quay lại đứng cuối khối, không chiếm chỗ màn đầu.
+    <div className="max-md:flex max-md:flex-col">
       <button
         data-testid="pdp-back"
         onClick={() => navigate(-1)}
-        className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand-primary font-medium mb-6 transition max-md:min-h-[44px]"
+        className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-brand-primary font-medium mb-6 transition max-md:min-h-[44px] max-md:order-last max-md:mb-0 max-md:mt-3"
       >
         <ArrowLeft className="w-4 h-4" /> Quay lại danh mục sản phẩm
       </button>
 
-      <div data-testid="pdp-purchase" className="space-y-6">
+      <div data-testid="pdp-purchase" className="space-y-6 max-md:space-y-3">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             {product.brand && (
               <span className="text-[10px] bg-brand-primary text-white font-extrabold uppercase px-2 py-0.5 rounded-sm shadow-xs max-md:text-sm">
                 {product.brand}
+              </span>
+            )}
+            {inStock && (
+              <span data-testid="pdp-in-stock" className="md:hidden bg-emerald-50 text-emerald-700 border border-emerald-200 font-extrabold uppercase px-2 py-0.5 rounded-sm text-sm">
+                Còn hàng
               </span>
             )}
             {product.badge && (
@@ -90,14 +98,14 @@ export default function ProductPurchaseSection({
             )}
           </div>
 
-          <h1 className="font-display font-black text-xl md:text-3xl text-gray-900 tracking-tight leading-snug">
+          <h1 className="font-display font-black text-xl max-md:text-lg md:text-3xl text-gray-900 tracking-tight leading-snug">
             {product.name}
           </h1>
         </div>
 
-        <div className="bg-brand-light/50 p-4 rounded-xl border border-blue-100 flex items-center justify-between">
+        <div className="bg-brand-light/50 p-4 max-md:px-3 max-md:py-2 rounded-xl border border-blue-100 flex items-center justify-between">
           <div>
-            <p className="text-[10px] text-gray-500 uppercase tracking-wider font-bold max-md:text-sm">Giá bán hiện tại</p>
+            <p className="text-[10px] text-gray-500 uppercase tracking-wider font-bold max-md:text-sm max-md:hidden">Giá bán hiện tại</p>
             <div className="flex items-end gap-2.5 mt-1">
               <span className="text-2xl md:text-3xl font-extrabold text-brand-primary font-display" data-testid="purchase-price">
                 {hasPrice ? formatVnd(totalDisplayPrice) : 'Liên hệ để biết giá'}
@@ -117,7 +125,7 @@ export default function ProductPurchaseSection({
         </div>
 
         {product.tier_variations && product.tier_variations.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-md:gap-2">
             {product.tier_variations
               .filter((tier) => !isStringingTier(tier))
               .map((tier) => {
@@ -170,7 +178,7 @@ export default function ProductPurchaseSection({
               })}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-md:gap-2">
             {/* Không có tier_variations nghĩa là PIM không cung cấp danh sách
                 lớp cân thật để chọn -- không bịa ra các lựa chọn lớp cân cố
                 định, ẩn hẳn ô chọn trọng lượng khi thiếu dữ liệu thật. */}
@@ -244,6 +252,6 @@ export default function ProductPurchaseSection({
           </button>
         </div>
       </div>
-    </>
+    </div>
   );
 }
