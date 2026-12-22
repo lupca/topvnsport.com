@@ -148,18 +148,20 @@ describe('STOR-129 FloatingContact', () => {
     expect(z).toBeLessThan(cart);
   });
 
-  it('5a. Zalo click -> contact_zalo_click with exactly {location}', () => {
+  it('5a. Zalo click -> contact_zalo_click + contact_zalo, {location} only', () => {
     render(<FloatingContact isPdp={false} />);
     fireEvent.click(zaloA()!);
-    expect(window.gtag).toHaveBeenCalledTimes(1);
+    expect(window.gtag).toHaveBeenCalledTimes(2);
     expect(window.gtag).toHaveBeenCalledWith('event', 'contact_zalo_click', { location: 'floating_button' });
+    expect(window.gtag).toHaveBeenCalledWith('event', 'contact_zalo', { location: 'floating_button' });
   });
 
-  it('5b. hotline click -> contact_call_click with exactly {location}', () => {
+  it('5b. hotline click -> contact_call_click + contact_phone, {location} only', () => {
     render(<FloatingContact isPdp={false} />);
     fireEvent.click(callA()!);
-    expect(window.gtag).toHaveBeenCalledTimes(1);
+    expect(window.gtag).toHaveBeenCalledTimes(2);
     expect(window.gtag).toHaveBeenCalledWith('event', 'contact_call_click', { location: 'floating_button' });
+    expect(window.gtag).toHaveBeenCalledWith('event', 'contact_phone', { location: 'floating_button' });
   });
 
   it('5c. no phone digits or ids in event params', () => {

@@ -88,6 +88,8 @@ async function measureInPage(opts) {
   const topAnchored = () => ALL(root).filter((el) => {
     const s = cs(el);
     if ((s.position !== 'fixed' && s.position !== 'sticky') || !vis(el)) return false; // (computed top/bottom are resolved px, never 'auto', so anchor by geometry)
+    // DEV-143: sticky without a top inset (the bottom buy bar) is not top chrome, even when its container scrolls it into the upper half.
+    if (s.position === 'sticky' && s.top === 'auto') return false;
     const r = el.getBoundingClientRect();
     return !(r.width >= W * 0.9 && r.height >= H * 0.9) && r.top < H / 2;
   });

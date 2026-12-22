@@ -85,6 +85,8 @@ export default function Header({ cartCount, openCart, products, categories, cate
     store.dispatch(fetchAppData() as unknown as Parameters<typeof store.dispatch>[0]);
   };
   const currentView = location.pathname.includes('catalog') ? 'catalog' : location.pathname.includes('store') ? 'store-locator' : location.pathname === '/' ? 'home' : '';
+  // DEV-143: trang sản phẩm dưới md chỉ giữ hàng dính, để tên/giá/lựa chọn lên màn đầu.
+  const isPdp = location.pathname.startsWith('/product/');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [showSearchDropdown, setShowSearchDropdown] = useState(false);
@@ -240,12 +242,12 @@ export default function Header({ cartCount, openCart, products, categories, cate
 
       {/* Mobile Black Strip */}
       {/* Trang chủ: lề 7/10px như tab Mobile (390px) của thiết kế. Chữ tĩnh, không chấm trạng thái: storefront không có nguồn giờ hoạt động. */}
-      <div data-testid="mobile-showroom-strip" className={`md:hidden bg-ink-primary text-white text-center text-sm font-bold ${currentView === 'home' ? 'py-[7px] px-[10px]' : 'py-1.5 px-3'}`}>
+      <div data-testid="mobile-showroom-strip" className={`md:hidden ${isPdp ? 'max-md:hidden ' : ''}bg-ink-primary text-white text-center text-sm font-bold ${currentView === 'home' ? 'py-[7px] px-[10px]' : 'py-1.5 px-3'}`}>
         Đan vợt chuẩn quốc tế 30p
       </div>
 
       {/* Main Header Row */}
-      <div data-testid="header-main-row" className={`max-w-7xl md:max-w-[1280px] mx-auto px-[16px] md:px-[24px] py-2 md:py-[16px] ${currentView === 'home' ? 'hidden md:flex' : 'flex'} flex-col md:flex-row items-center justify-between gap-2 md:gap-[24px]`}>
+      <div data-testid="header-main-row" className={`max-w-7xl md:max-w-[1280px] mx-auto px-[16px] md:px-[24px] py-2 md:py-[16px] ${currentView === 'home' || isPdp ? 'hidden md:flex' : 'flex'} flex-col md:flex-row items-center justify-between gap-2 md:gap-[24px]`}>
         {/* Desktop Brand Logo */}
         <div 
           onClick={() => navigate('/')} 
@@ -475,20 +477,22 @@ export default function Header({ cartCount, openCart, products, categories, cate
         )}
       </AnimatePresence>
 
-      <MainNav items={navPlaceholder.length > 0 ? navPlaceholder : navItems} placeholder={navPlaceholder.length > 0}>
-        {sortedCategories.length === 0 && hasCatalogLoadError && (
-          <div className="flex items-center justify-center gap-3 text-xs max-md:text-sm pb-3">
-            <span className="text-red-700 font-medium">Chưa tải được danh mục sản phẩm.</span>
-            <button
-              type="button"
-              onClick={handleRetryCatalog}
-              className="font-bold text-white bg-brand-primary hover:bg-brand-secondary px-3 py-1 rounded-md transition shrink-0"
-            >
-              Thử lại
-            </button>
-          </div>
-        )}
-      </MainNav>
+      <div className={isPdp ? 'max-md:hidden' : undefined}>
+        <MainNav items={navPlaceholder.length > 0 ? navPlaceholder : navItems} placeholder={navPlaceholder.length > 0}>
+          {sortedCategories.length === 0 && hasCatalogLoadError && (
+            <div className="flex items-center justify-center gap-3 text-xs max-md:text-sm pb-3">
+              <span className="text-red-700 font-medium">Chưa tải được danh mục sản phẩm.</span>
+              <button
+                type="button"
+                onClick={handleRetryCatalog}
+                className="font-bold text-white bg-brand-primary hover:bg-brand-secondary px-3 py-1 rounded-md transition shrink-0"
+              >
+                Thử lại
+              </button>
+            </div>
+          )}
+        </MainNav>
+      </div>
     </header>
     </>
   );

@@ -260,10 +260,12 @@ export function zaloAuthDone(): void {
 
 export function contactZaloClick(): void {
   safeGtag('event', 'contact_zalo_click', { location: 'floating_button' });
+  safeGtag('event', 'contact_zalo', { location: 'floating_button' });
 }
 
 export function contactCallClick(): void {
   safeGtag('event', 'contact_call_click', { location: 'floating_button' });
+  safeGtag('event', 'contact_phone', { location: 'floating_button' });
 }
 
 export function purchase(order: TrackingOrder): void {

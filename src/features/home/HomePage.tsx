@@ -91,7 +91,7 @@ export default function HomePage() {
   if (products.length === 0) return <HomeLoadState error={productsError} onRetry={() => dispatch(fetchAppData())} />;
 
   return (
-    <div className="space-y-12 animate-in fade-in duration-300">
+    <div className="space-y-12 max-md:flex max-md:flex-col max-md:[&>*]:w-full max-md:[&>*]:min-w-0 animate-in fade-in duration-300">
       {sortedCategories.length > 0 && (
         <section data-testid="badminton-hub-header" className="max-w-[1280px] mx-auto px-4 md:px-[24px] pt-2 max-md:mb-0">
           <div className="title-box text-center mb-4">
@@ -135,7 +135,10 @@ export default function HomePage() {
         </section>
       )}
 
-      <HeroBanner />
+      {/* DEV-143: dưới md banner đứng sau kệ sản phẩm để màn đầu thấy tên + giá. */}
+      <div className="max-md:order-1">
+        <HeroBanner />
+      </div>
 
       {(allInStock.length > 0 || sortedCategories.length > 0) && (
         <section ref={shelfRef} data-testid="instock-shelf" className="scroll-mt-[88px] md:max-[949px]:scroll-mt-[300px] min-[949px]:scroll-mt-[252px] max-w-[1280px] mx-auto px-4 md:px-[24px]">
@@ -207,7 +210,7 @@ export default function HomePage() {
       />
 
       {sortedCategories.length > 0 && (
-        <section data-testid="category-tiles" className="max-w-[1280px] mx-auto px-4 md:px-[24px]">
+        <section data-testid="category-tiles" className="max-md:order-2 max-w-[1280px] mx-auto px-4 md:px-[24px]">
           <h2 className="text-center font-display font-black text-2xl max-md:text-[20px] max-md:leading-[30px] md:text-3xl text-ink-primary tracking-wide uppercase pt-5 max-md:pb-[12px]">Danh mục cầu lông</h2>
           <p data-testid="category-subtitle" className={`hidden md:block text-center ${SECTION_SUB} pb-6`}>Đi thẳng vào từng nhóm trang thiết bị cầu lông chuyên dụng</p>
 
